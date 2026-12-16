@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "LinkVault",
+  "version": "1.0.0",
+  "description": "Сохраняет текущую вкладку в вашу библиотеку LinkVault.",
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://localhost/*"],
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Сохранить в LinkVault"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost/*"],
+      "js": ["config.js", "content.js"]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><title>LinkVault</title
+  ><link rel="stylesheet" href="popup.css" />
+  <body>
+    <header><img src="icon-48.png" width="32" alt="" />LinkVault</header>
+    <p id="status">Сохранение…</p>
+    <div id="title"></div>
+    <form hidden>
+      <label
+        >Категория<select>
+          <option value="">Без категории</option>
+        </select></label
+      ><label>Заметка<textarea rows="3" maxlength="8000"></textarea></label
+      ><label><input type="checkbox" /> В избранное</label
+      ><button>Сохранить изменения</button>
+    </form>
+    <a target="_blank" rel="noopener">Открыть библиотеку ↗</a>
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

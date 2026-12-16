@@ -1,0 +1,882 @@
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  background: var(--glass);
+  color: var(--fg);
+  box-shadow:
+    0 24px 80px #0007,
+    inset 0 1px #ffffff10;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(35px) saturate(135%);
+  border-radius: 24px;
+  width: min(460px, 94%);
+  max-height: 88dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  animation: appear 0.18s ease-out;
+}
+dialog::backdrop {
+  background: #03030c92;
+  backdrop-filter: blur(6px);
+}
+.sheet {
+  padding: 23px;
+}
+.sheet header {
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sheet header button {
+  background: var(--hover);
+  border-radius: 50%;
+}
+.sheet header svg {
+  width: 17px;
+}
+form,
+.stack,
+label,
+.options,
+.quick {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+label {
+  color: var(--second);
+  font-size: 13px;
+  font-weight: 510;
+  gap: 7px;
+  min-width: 0;
+}
+label span svg {
+  vertical-align: middle;
+  width: 16px;
+}
+label input,
+label select,
+label textarea {
+  font-weight: 420;
+  color: var(--fg);
+  font-size: 14px;
+}
+.line {
+  gap: 12px;
+  flex-direction: row;
+}
+.line label,
+.line button {
+  flex: 1;
+}
+dialog button:not(.ico, .navitem button, .grip, .palette button, .primary) {
+  background: var(--hover);
+  min-height: 42px;
+  padding: 8px 13px;
+}
+dialog button.primary {
+  background: linear-gradient(165deg, #9571ff, #713cef);
+}
+dialog button:hover:not(.primary),
+.options button:hover,
+.quick button.focused {
+  background: var(--selected);
+}
+details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--second);
+  font-size: 13px;
+  border-radius: 8px;
+  padding: 6px 0;
+}
+details[open] .stack {
+  margin-top: 12px;
+}
+footer {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.palette,
+.symbols {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+.palette {
+  grid-template-columns: repeat(11, 1fr);
+}
+.palette button,
+.palette input {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  padding: 0;
+  height: auto;
+  color: #111;
+  min-height: 0;
+}
+.symbols .active {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.danger,
+[role="alert"] {
+  color: #ff737f;
+}
+.settings .row {
+  flex-direction: row;
+  gap: 12px;
+}
+.settings select {
+  width: 52%;
+}
+.info {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.info small {
+  margin-top: 4px;
+}
+dialog.menu {
+  width: min(360px, 94%);
+}
+.menu .sheet {
+  padding: 15px;
+}
+.menu header {
+  padding: 0 8px;
+  margin-bottom: 8px;
+}
+.menu h2 {
+  font-size: 17px;
+}
+.options,
+.quick {
+  gap: 3px;
+}
+.menu .options button,
+.quick button:not(.focused) {
+  background: transparent;
+}
+.options button,
+.quick button {
+  justify-content: flex-start;
+  gap: 13px;
+  text-align: left;
+}
+.spotlight {
+  width: min(600px, 94%);
+  margin-top: 10vh;
+  max-height: 80dvh;
+}
+.spotlight .search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--field);
+}
+.spotlight h4 {
+  margin: 18px 0 8px;
+}
+.recent {
+  margin-top: 10px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.recent button {
+  font-size: 12px;
+  max-width: 100%;
+}
+.quick .logo {
+  width: 34px;
+  height: 34px;
+}
+.quick button > svg {
+  margin-left: auto;
+}
+.toast {
+  position: fixed;
+  z-index: 15;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--field);
+  color: var(--fg);
+  padding: 13px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 40px #0004;
+  max-width: 92vw;
+  width: max-content;
+  text-align: center;
+  pointer-events: none;
+}
+.splash {
+  margin: 0;
+  display: grid;
+  gap: 32px;
+}
+.splash article {
+  height: 310px;
+  animation: pulse 1s infinite alternate;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (min-width: 1800px) {
+  .size1 {
+    --min: 345px;
+  }
+  .app {
+    font-size: 16px;
+  }
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+  .titles small,
+  .chips small,
+  .chips span,
+  .navitem small,
+  .caption {
+    font-size: 13px;
+  }
+  article {
+    padding: 21px 21px 17px;
+    gap: 14px;
+  }
+  .drop {
+    font-size: 14px;
+  }
+  .brand {
+    height: 104px;
+  }
+}
+@media (min-width: 2400px) {
+  .size1 {
+    --min: 395px;
+  }
+}
+@media (max-width: 1360px) {
+  .size1 {
+    --min: 289px;
+  }
+  .app {
+    --space: 23px;
+    --width: 238px;
+  }
+  .collapsed {
+    --width: 76px;
+  }
+  .navitem > button:first-child {
+    gap: 9px;
+    padding: 0 10px;
+    font-size: 12.7px;
+  }
+  .brand {
+    height: 78px;
+  }
+  .brand strong {
+    font-size: 22px;
+  }
+  .navitem svg {
+    width: 17px;
+  }
+  .brand img {
+    width: 34px;
+  }
+  .storage {
+    height: 70px;
+  }
+  article {
+    padding: 15px 15px 12px;
+    gap: 10px;
+  }
+  .tools {
+    margin: 17px 0 20px;
+  }
+  .cardHead {
+    gap: 9px;
+  }
+  .logo {
+    width: 38px;
+    height: 38px;
+  }
+  .chips span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1179px) {
+  .size1 {
+    --min: 308px;
+  }
+  .filters {
+    gap: 6px;
+  }
+  .drop {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .view button {
+    width: 32px;
+  }
+  .tools {
+    gap: 8px;
+  }
+  .app {
+    --space: 20px;
+  }
+}
+@media (max-height: 820px) and (min-width: 981px) {
+  .brand {
+    height: 65px;
+  }
+  .storage {
+    margin: 8px 0 10px;
+    height: 60px;
+  }
+  .caption {
+    margin-top: 8px;
+    padding-top: 5px;
+  }
+  .navitem > button:first-child {
+    height: 32px;
+  }
+  main {
+    padding-top: 20px;
+  }
+  .searchRow {
+    margin-top: 18px;
+  }
+  .search,
+  .add {
+    height: 48px;
+  }
+  .tools {
+    margin: 16px 0 19px;
+  }
+}
+@media (max-width: 980px) {
+  .app,
+  .collapsed {
+    --width: 0px;
+    --space: 22px;
+    --gap: 16px;
+  }
+  aside {
+    display: none;
+  }
+  main {
+    padding-top: max(20px, env(safe-area-inset-top));
+    padding-bottom: calc(118px + env(safe-area-inset-bottom));
+  }
+  .dock {
+    display: flex;
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 50%;
+    translate: -50% 0;
+    z-index: 6;
+    border: 1px solid #999abb42;
+    box-shadow:
+      0 10px 32px #0004,
+      inset 0 1px #ffffff17;
+    background: color-mix(in srgb, var(--glass) 81%, transparent);
+    backdrop-filter: blur(26px) saturate(180%);
+    border-radius: 28px;
+    width: min(480px, 95vw);
+    padding: 7px 5px;
+  }
+  .dock button {
+    flex: 1;
+    flex-direction: column;
+    font-size: 10px;
+    gap: 4px;
+    height: 52px;
+    letter-spacing: -0.02em;
+    color: var(--second);
+    border-radius: 20px;
+  }
+  .dock button.chosen {
+    color: var(--tint);
+  }
+  .dock svg {
+    width: 22px;
+    height: 22px;
+  }
+  .dock .central {
+    font-size: 0;
+    gap: 0;
+    flex: 0 0 52px;
+    color: white;
+    background: linear-gradient(145deg, #a17bff, #6635ec);
+    box-shadow:
+      inset 0 1px 2px #ffffff50,
+      0 4px 14px #7249ee40;
+    border-radius: 50%;
+  }
+  .central svg {
+    width: 28px;
+    height: 28px;
+  }
+  .toast {
+    bottom: calc(95px + env(safe-area-inset-bottom));
+  }
+  .navitem > button:first-child {
+    height: 46px;
+    font-size: 15px;
+    padding-left: 19px;
+    gap: 13px;
+  }
+  .navitem svg {
+    width: 20px;
+  }
+  .navitem:has(.editCat) small {
+    margin-right: 34px;
+    visibility: visible;
+  }
+  .editCat {
+    display: flex;
+    height: 42px;
+    width: 40px;
+  }
+  nav .grip {
+    opacity: 0.6;
+    width: 15px;
+    height: 44px;
+    top: 1px;
+  }
+  .search input,
+  dialog :is(input:not([type="checkbox"]), textarea, select) {
+    font-size: 16px;
+  }
+  .mobileBrand {
+    display: flex;
+    font-size: 19px;
+    font-weight: 680;
+    gap: 7px;
+    margin-bottom: 21px;
+    letter-spacing: -0.04em;
+  }
+  .profile {
+    gap: 10px;
+    margin-top: 0;
+  }
+  .avatar span {
+    width: 34px;
+    height: 34px;
+  }
+  .profile i,
+  .avatar svg,
+  .top p,
+  .shortcut {
+    display: none;
+  }
+  .searchRow {
+    margin-top: 18px;
+  }
+}
+@media (max-width: 720px) {
+  .app {
+    --space: 16px;
+    --gap: 15px;
+  }
+  .size1 {
+    --min: 300px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  .top {
+    display: block;
+    position: relative;
+  }
+  .profile {
+    position: absolute;
+    top: -3px;
+    right: 0;
+  }
+  .search {
+    height: 48px;
+    padding: 0 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+  .search > svg {
+    width: 20px;
+  }
+  .search input::placeholder {
+    font-size: 14px;
+  }
+  .add,
+  .filters .drop:nth-child(-n + 2),
+  .mode2 .chips {
+    display: none;
+  }
+  .tools {
+    margin: 14px 0 18px;
+    gap: 7px;
+  }
+  .filters {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .filters .drop {
+    font-size: 12px;
+    flex: 0 1 auto;
+    padding: 0 9px;
+  }
+  .drop svg:first-child {
+    display: none;
+  }
+  .view button {
+    width: 31px;
+    height: 32px;
+  }
+  .view svg {
+    width: 17px;
+  }
+  article {
+    gap: 12px;
+    padding: 16px 16px 13px;
+  }
+  article p {
+    font-size: 14px;
+  }
+  .logo {
+    width: 42px;
+    height: 42px;
+  }
+  h3 {
+    font-size: 17px;
+  }
+  .actions {
+    margin-top: -4px;
+  }
+  .actions button {
+    width: 38px;
+    height: 40px;
+  }
+  .cardHead {
+    gap: 11px;
+  }
+  .chips span,
+  .chips small,
+  .titles small {
+    font-size: 12px;
+  }
+  .mode2 .cardHead {
+    padding-right: 76px;
+  }
+  .mode2 .actions {
+    right: 7px;
+  }
+  .mode2 article {
+    padding: 12px;
+  }
+  .mode1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .mode1 .cardHead {
+    padding-top: 22px;
+  }
+  .mode1 .actions {
+    left: 2px;
+    right: 9px;
+    top: 4px;
+  }
+  .mode1 h3 {
+    font-size: 14px;
+  }
+  .mode1 .titles small {
+    font-size: 11px;
+  }
+  .line {
+    gap: 8px;
+  }
+  dialog,
+  dialog.menu,
+  dialog.spotlight {
+    width: 100%;
+    margin: auto 0 0;
+    max-width: 100%;
+    border-radius: 25px 25px 0 0;
+    max-height: 91dvh;
+  }
+  .sheet {
+    padding: 18px 17px calc(22px + env(safe-area-inset-bottom)) !important;
+  }
+  .sheet:before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    border-radius: 10px;
+    background: var(--muted);
+    opacity: 0.45;
+    margin: -8px auto 15px;
+  }
+  .palette,
+  .symbols {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .palette button,
+  .palette input {
+    width: 34px;
+  }
+  .bulk {
+    gap: 2px;
+  }
+  .bulk button {
+    padding: 0 7px;
+  }
+  .dock button {
+    font-size: 9.5px;
+  }
+}
+@media (max-width: 389px) {
+  .app {
+    --space: 12px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .filters {
+    gap: 4px;
+  }
+  .drop {
+    gap: 2px;
+  }
+  .view button {
+    width: 29px;
+  }
+  .filters .drop {
+    font-size: 11px;
+    padding: 0 6px;
+  }
+  .dock button:not(.central) {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.toast {
+  top: auto;
+  right: auto;
+  margin: 0;
+}
+.favoriteFilter {
+  height: 39px;
+  border: 1px solid var(--border);
+  color: var(--second);
+  background: var(--glass);
+  padding: 0 14px;
+  font-size: 13px;
+  border-radius: 12px;
+}
+.favoriteFilter svg {
+  width: 16px;
+}
+.favoriteFilter.on {
+  color: #ad8aff;
+  background: var(--selected);
+}
+.favoriteFilter.on svg {
+  fill: currentColor;
+}
+@media (max-width: 1179px) {
+  .favoriteFilter {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .filters .drop:nth-child(3) {
+    display: none;
+  }
+}
+.gitlogo {
+  background: #fff;
+  border-radius: 50%;
+}
+.art img[src="/brands/0-0.webp"] {
+  background: white;
+  object-fit: contain;
+}
+.art img[src="/brands/2-0.webp"] {
+  background: #f3f5f5;
+  object-fit: contain;
+}
+.art img[src="/brands/22-0.webp"] {
+  background: #fdfcff;
+  object-fit: contain;
+}
+.art img[src="/brands/5-0.webp"] {
+  background: white;
+  object-fit: contain;
+}
+.theme1 .chips span {
+  filter: saturate(1.25) brightness(0.66);
+}
+@media (prefers-color-scheme: light) {
+  .theme2 .chips span {
+    filter: saturate(1.25) brightness(0.66);
+  }
+}
+@media (min-width: 1450px) {
+  .tools {
+    margin: 21px 0 25px;
+  }
+  .drop,
+  .favoriteFilter {
+    height: 41px;
+    font-size: 14px;
+  }
+  .search input,
+  .add {
+    font-size: 16px;
+  }
+  .titles small {
+    font-size: 13px;
+  }
+  .chips span,
+  .chips small {
+    font-size: 12.5px;
+  }
+  .navitem > button:first-child {
+    font-size: 15px;
+  }
+  .brand {
+    padding: 0 12px;
+  }
+  .brand strong {
+    font-size: 26px;
+  }
+}
+@media (max-width: 980px) {
+  .dock {
+    backdrop-filter: blur(24px) saturate(155%);
+    background: color-mix(in srgb, var(--glass) 80%, transparent);
+  }
+}
+
+@media (min-width: 981px) and (min-height: 821px) and (max-height: 1079px) {
+  aside .navitem > button:first-child {
+    height: clamp(32px, calc((100vh - 270px) / 18), 45px);
+  }
+  .brand {
+    height: 82px;
+  }
+  .storage {
+    margin: 12px 3px 14px;
+  }
+}
+@media (min-width: 981px) and (max-height: 820px) {
+  aside .navitem > button:first-child {
+    height: clamp(29px, calc((100vh - 193px) / 18), 34px);
+  }
+  .caption {
+    margin-top: 5px;
+    padding-top: 1px;
+  }
+}
+@media (max-width: 980px) {
+  .view button {
+    min-height: 36px;
+    width: 34px;
+  }
+  .filters .ico,
+  .selectBtn,
+  .drop {
+    height: 44px;
+  }
+  .actions button,
+  .profile .ico {
+    min-height: 44px;
+    min-width: 42px;
+  }
+  .profile {
+    top: -5px;
+  }
+  .cardHead {
+    gap: 9px;
+  }
+  .quick button,
+  .options button {
+    min-height: 46px;
+  }
+  .dock button:not(.central) {
+    font-size: 10px;
+  }
+  .navitem:has(.editCat) span {
+    max-width: calc(100% - 104px);
+  }
+  .sheet label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 375px) {
+  .view button {
+    width: 31px;
+  }
+  .filters .drop {
+    padding: 0 6px;
+  }
+  .dock button:not(.central) {
+    font-size: 9.5px;
+  }
+}
+@media (max-width: 340px) {
+  .filters .drop {
+    max-width: 100px;
+  }
+  .tools {
+    gap: 3px;
+  }
+  .view button {
+    width: 27px;
+  }
+  .drop span {
+    font-size: 10px;
+  }
+  .filters .drop svg {
+    display: none;
+  }
+}
+.quick small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
